@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchcut — Video continuity checker</title>
+<meta name="description" content="Catch continuity slips between takes. Compare video frames, stills and camera shots locally in your browser.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+<div class="brand"><img src="mark.svg" alt="">Matchcut</div>
+<button id="help" class="plain"><i data-i="help"></i><span>Quick guide</span></button>
+<button id="import"><i data-i="upload"></i>Import<span class="extra"> media</span></button>
+<button id="export" class="accent" disabled><i data-i="download"></i>Export<span class="extra"> report</span></button>
+</nav></header>
+<main>
+<section id="workspace" aria-label="Frame comparison">
+<div id="viewer">
+<div class="toolbar">
+<div class="modes">
+<button data-mode="split" aria-pressed="true"><i data-i="split"></i>Split</button>
+<button data-mode="overlay" aria-pressed="false"><i data-i="overlay"></i>Overlay</button>
+<button data-mode="difference" aria-pressed="false"><i data-i="difference"></i>Difference</button>
+</div>
+<div class="tools">
+<button title="Swap takes" aria-label="Swap takes" id="swap"><i data-i="swap"></i></button>
+<button title="Rule of thirds grid" aria-label="Rule of thirds grid" aria-pressed="false" id="gridBtn"><i data-i="grid"></i></button>
+<button title="Expand viewer" aria-label="Expand viewer" id="expand"><i data-i="expand"></i></button>
+</div>
+</div>
+<div id="stage">
+<canvas id="preview" width="1280" height="720" aria-label="Comparison of the selected frames"></canvas>
+<div id="grid" hidden></div>
+<div id="labels"><span><b>A</b> Reference</span><span><b>B</b> Current</span></div>
+<div id="divider"><span><i data-i="handle"></i></span></div>
+<input type="range" id="wipe" min="0" max="100" value="50" step="0.1" aria-label="Split position">
+<div id="opacity" hidden><label for="blend">Opacity</label><input id="blend" type="range" value="50"><output id="opacityVal">50%</output></div>
+<div id="loading">Loading takes…</div>
+</div>
+</div>
+<div class="takeHead"><h2>Source takes</h2><button id="reset" class="text"><i data-i="reset"></i>Reset sample</button></div>
+<div id="tracks"></div>
+</section>
+<aside>
+<section class="score">
+<h2><i data-i="scan"></i>Continuity check</h2>
+<div class="measurement"><strong id="score">—</strong> frame match</div>
+<div class="meter"></div>
+<div class="sense"><label for="sensitivity">Sensitivity</label><output id="value">50%</output></div>
+<input id="sensitivity" type="range" value="50" aria-label="Change detection sensitivity">
+</section>
+<section class="changes"><h2>Changes <span id="count">0</span></h2>
+<div id="list"></div>
+<div id="tip"><i data-i="target"></i>Select a change to inspect it.</div>
+</section>
+</aside>
+</main>
+<footer><span><i data-i="shield"></i>Media stays on your device</span><a href="matchcut-source.zip" download><i data-i="code"></i>Source code</a><span>Built by Harsh</span></footer>
+<dialog id="guide">
+<button class="close plain" aria-label="Close"><i data-i="close"></i></button>
+<h1>Check a cut</h1>
+<p>Matchcut compares the end of one shot with the start of the next. It works best with a fixed camera.</p>
+<h3>1. Pick two frames</h3><p>Try the sample or import your own clips or photos. Drag either filmstrip to seek. With the slider focused, use the left and right keys to move 0.04 seconds.</p>
+<h3>2. Check what moved</h3><p>Drag the split, blend the shots in Overlay, or use Difference to highlight changes in orange. Select any change for a close-up. For a reshoot, import a camera frame and line it up with the other take.</p>
+<h3>3. Save the comparison</h3><p>Export a PNG with both frames, times and a difference map. The percentage counts similar pixels. A high score can hide a missing prop. Lower sensitivity if lighting or compression creates noise.</p>
+<button class="accent close">Got it</button>
+</dialog>
+<dialog id="choose">
+<button class="close plain" aria-label="Close"><i data-i="close"></i></button>
+<h1>Import media</h1>
+<p>Choose a take to replace. Use a video or photo your browser can open. Both frames fit inside the viewer without stretching.</p>
+<div id="pickers"></div>
+<p class="small">Files stay in this tab. Reloading restores the sample.</p>
+</dialog>
+<dialog id="camera">
+<button class="close plain" aria-label="Close camera"><i data-i="close"></i></button>
+<h1>Line up take <span id="camLetter"></span></h1>
+<div class="live"><video id="feed" muted playsinline autoplay></video><canvas id="ghost"></canvas></div>
+<label for="ghostAmount">Other take opacity</label><input id="ghostAmount" type="range" value="35">
+<button id="capture" class="accent" disabled><i data-i="camera"></i>Capture frame</button>
+</dialog>
+<dialog id="detail">
+<button class="close plain" aria-label="Close"><i data-i="close"></i></button>
+<h1 id="location"></h1><p id="detailInfo"></p>
+<div class="crops"><div> A · Reference<canvas></canvas></div><div>B · Current<canvas></canvas></div></div>
+<div class="pager"><button id="prev">Previous</button><span id="position"></span><button id="next">Next</button></div>
+</dialog>
+<input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,image/avif,video/*">
+<div id="toast" role="status" hidden></div>
+<script src="compare.js"></script>
+<script src="app.js"></script>
+<script src="capture.js"></script></body></html>
+

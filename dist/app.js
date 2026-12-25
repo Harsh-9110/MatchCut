@@ -16,7 +16,6 @@ const icons={
  scan:'M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4M2 12h20',
  target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 1v6m0 10v6M1 12h6m10 0h6',
  shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6',
- code:'M7 7l-5 5 5 5m10 0 5-5-5-5M14 4l-4 16',
  close:'M5 5l14 14M5 19 19 5',
  camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  play:'M8 5v14l11-7Z',pause:'M8 5v14M16 5v14',

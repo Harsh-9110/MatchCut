@@ -2,6 +2,3 @@ node_modules/
 .wrangler/
 .env*
 .dev.vars*
-/.openai/
-/take-*.mp4
-/take-*.png

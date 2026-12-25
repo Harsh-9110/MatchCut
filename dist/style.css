@@ -5,15 +5,15 @@ body{min-height:100vh}
 [hidden]{display:none!important}
 header{border-bottom:1px solid var(--border);background:#151619}
 nav,main,footer{width:min(94%,1400px);margin:auto}
-nav,.brand,button,a,.toolbar,.tools,.modes,.takeHead,h2,.track,.sense,.measurement,.region,#tip,footer,footer span,.pick,.pager,#opacity{display:flex;align-items:center}
+nav,.brand,button,.toolbar,.tools,.modes,.takeHead,h2,.track,.sense,.measurement,.region,#tip,footer,footer span,.pick,.pager,#opacity{display:flex;align-items:center}
 nav{height:76px;gap:14px}
 .brand{font-size:1.58rem;letter-spacing:-1.2px;font-weight:720;gap:9px;margin-right:auto}
 .brand img{width:36px}
-button,a{font:inherit;font-size:.9rem;font-weight:550;justify-content:center;gap:9px;border:1px solid #393b41;color:inherit;background:#202126;border-radius:8px;min-height:40px;padding:0 16px;cursor:pointer;text-decoration:none;transition:background .14s,color .14s;white-space:nowrap}
-button:hover,a:hover{background:#31333a;color:white}
+button{font:inherit;font-size:.9rem;font-weight:550;justify-content:center;gap:9px;border:1px solid #393b41;color:inherit;background:#202126;border-radius:8px;min-height:40px;padding:0 16px;cursor:pointer;text-decoration:none;transition:background .14s,color .14s;white-space:nowrap}
+button:hover{background:#31333a;color:white}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--b);outline-offset:2px}
-.plain,.text,.tools button,.modes button,a{background:none;border:none;color:#bebfc7}
+.plain,.text,.tools button,.modes button{background:none;border:none;color:#bebfc7}
 .extra{margin-left:-5px}
 .accent{background:var(--orange);border-color:transparent;color:#160e09;font-weight:650}
 .accent:hover{background:#ff825c;color:#110f0d}
@@ -84,11 +84,11 @@ input[type=range]{accent-color:var(--orange);cursor:pointer}
 .region canvas{width:72px;height:49px;border-radius:6px;object-fit:cover}
 .region svg{margin-left:auto;color:var(--muted)}
 .region small{font-family:inherit;font-weight:400}
-#tip,footer,footer a,#list p{font-size:.84rem;color:var(--muted);gap:8px;font-weight:400}
+#tip,footer,#list p{font-size:.84rem;color:var(--muted);gap:8px;font-weight:400}
 #tip{padding-top:20px}
 footer{border-top:1px solid var(--border);padding:15px 0 24px;gap:18px}
 footer span{gap:7px}
-footer a{margin-left:auto;padding:0 8px;min-height:32px}
+
 footer svg,#tip svg{width:16px;height:16px}
 dialog{width:min(94%,510px);padding:28px;background:#1c1d22;color:white;border:1px solid #42444b;border-radius:15px;box-shadow:0 20px 90px #0009}
 dialog::backdrop{background:#050609bb;backdrop-filter:blur(4px)}
@@ -123,7 +123,7 @@ main{padding:16px 0;gap:15px}
 .meta time{margin:0}.strip{grid-row:2;grid-column:1/-1;height:38px}.track button{min-height:26px;width:26px}
 aside{display:block}.score{border:none;border-bottom:1px solid var(--border)}strong{font-size:2.25rem}.measurement{margin:10px 0}.sense{margin:18px 0 2px}
 .region{padding:8px 2px;min-height:64px}
-footer{flex-wrap:wrap;justify-content:center;gap:8px 12px}footer a{margin:0}footer span:first-child{width:100%;justify-content:center}
+footer{flex-wrap:wrap;justify-content:center;gap:8px 12px}footer span:first-child{width:100%;justify-content:center}
 dialog{padding:20px}.pick{gap:6px}.pick button{padding:0 9px}
 #opacity{padding:7px 10px;bottom:8px}
 }
